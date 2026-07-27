@@ -1,9 +1,14 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
-from app.schemas.chat import ChatRequest, ChatResponse
+from app.core.security import verify_internal_api_key
+from app.models.chat import ChatRequest, ChatResponse
 from app.services.chat_service import ChatService
 
-router = APIRouter(prefix="/chat", tags=["chat"])
+router = APIRouter(
+    prefix="/chat",
+    tags=["chat"],
+    dependencies=[Depends(verify_internal_api_key)],
+)
 chat_service = ChatService()
 
 

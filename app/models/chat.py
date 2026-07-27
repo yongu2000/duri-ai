@@ -8,7 +8,7 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
-    allowed: bool
     answer: str
-    intent: str | None = None
-    sql: str | None = None
+    intent: str
+    data: list[dict] = Field(default_factory=list)
+    debug: dict | None = None
