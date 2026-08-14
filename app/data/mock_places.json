@@ -1,0 +1,122 @@
+[
+  {
+    "place_id": "place-1",
+    "name": "Seongsu Quiet Gallery",
+    "category": "EXHIBITION",
+    "region": "Seongsu",
+    "address": "Seongsu-dong, Seoul",
+    "indoor": true,
+    "average_cost": 24000,
+    "rating": 4.7,
+    "tags": ["quiet", "rainy_day", "date", "culture"],
+    "description": "Indoor exhibition space for a calm date."
+  },
+  {
+    "place_id": "place-2",
+    "name": "Ttukseom Riverside Park",
+    "category": "PARK",
+    "region": "Seongsu",
+    "address": "Ttukseom, Seoul",
+    "indoor": false,
+    "average_cost": 0,
+    "rating": 4.5,
+    "tags": ["walk", "outdoor", "river"],
+    "description": "Outdoor riverside walk."
+  },
+  {
+    "place_id": "place-3",
+    "name": "Low Light Cafe",
+    "category": "CAFE",
+    "region": "Seongsu",
+    "address": "Seongsu-ro, Seoul",
+    "indoor": true,
+    "average_cost": 18000,
+    "rating": 4.8,
+    "tags": ["quiet", "rainy_day", "coffee", "date"],
+    "description": "Quiet indoor cafe with warm lighting."
+  },
+  {
+    "place_id": "place-4",
+    "name": "Seoul Pasta Table",
+    "category": "RESTAURANT",
+    "region": "Seoul",
+    "address": "Jongno-gu, Seoul",
+    "indoor": true,
+    "average_cost": 52000,
+    "rating": 4.6,
+    "tags": ["dinner", "anniversary", "date"],
+    "description": "Casual restaurant for date courses."
+  },
+  {
+    "place_id": "place-5",
+    "name": "Retro Movie House",
+    "category": "MOVIE",
+    "region": "Hongdae",
+    "address": "Mapo-gu, Seoul",
+    "indoor": true,
+    "average_cost": 30000,
+    "rating": 4.3,
+    "tags": ["movie", "rainy_day", "indoor"],
+    "description": "Small theater for rainy days."
+  },
+  {
+    "place_id": "place-6",
+    "name": "Ikseon Tea Room",
+    "category": "CAFE",
+    "region": "Ikseon",
+    "address": "Ikseon-dong, Seoul",
+    "indoor": true,
+    "average_cost": 22000,
+    "rating": 4.6,
+    "tags": ["quiet", "tea", "date"],
+    "description": "Calm tea room for conversation."
+  },
+  {
+    "place_id": "place-7",
+    "name": "Jamsil Activity Lab",
+    "category": "ACTIVITY",
+    "region": "Jamsil",
+    "address": "Songpa-gu, Seoul",
+    "indoor": true,
+    "average_cost": 45000,
+    "rating": 4.4,
+    "tags": ["activity", "indoor", "fun"],
+    "description": "Indoor activity space."
+  },
+  {
+    "place_id": "place-8",
+    "name": "Seongsu Dessert Bar",
+    "category": "CAFE",
+    "region": "Seongsu",
+    "address": "Seongsu-dong, Seoul",
+    "indoor": true,
+    "average_cost": 26000,
+    "rating": 4.5,
+    "tags": ["dessert", "date", "rainy_day"],
+    "description": "Dessert cafe near Seongsu."
+  },
+  {
+    "place_id": "place-9",
+    "name": "Hangang Picnic Spot",
+    "category": "PARK",
+    "region": "Yeouido",
+    "address": "Yeouido, Seoul",
+    "indoor": false,
+    "average_cost": 12000,
+    "rating": 4.4,
+    "tags": ["picnic", "outdoor", "walk"],
+    "description": "Outdoor picnic area."
+  },
+  {
+    "place_id": "place-10",
+    "name": "Mullae Workshop Cafe",
+    "category": "CAFE",
+    "region": "Mullae",
+    "address": "Mullae-dong, Seoul",
+    "indoor": true,
+    "average_cost": 20000,
+    "rating": 4.2,
+    "tags": ["coffee", "creative", "date"],
+    "description": "Cafe with creative workshop mood."
+  }
+]

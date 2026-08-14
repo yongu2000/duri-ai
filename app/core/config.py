@@ -7,13 +7,23 @@ class Settings(BaseSettings):
     app_env: str = "local"
     api_prefix: str = "/api/v1"
     duri_internal_api_key: str
-    enable_debug_response: bool = False
-    enable_llm_text_to_sql: bool = False
+    enable_llm_recommendation_parser: bool = False
     llm_provider: str = "openai"
     openai_api_key: str | None = None
-    text_to_sql_model: str = "gpt-5-nano"
-    read_only_database_url: str | None = None
-    read_only_query_timeout_seconds: int = 10
+    llm_api_key: str | None = None
+    recommendation_parser_model: str | None = None
+    place_feature_model: str = "gpt-4o-mini"
+    place_feature_temperature: float = 0.0
+    place_feature_timeout_seconds: float = 30.0
+    place_feature_max_reviews: int = 100
+    place_feature_max_comment_length: int = 2000
+    internal_api_key: str | None = None
+    internal_api_auth_enabled: bool = True
+    place_provider: str = "mock"
+    spring_internal_base_url: str = "http://localhost:8080"
+    spring_internal_api_key: str | None = None
+    spring_place_recommend_path: str = "/internal/ai/places/recommend"
+    spring_internal_timeout_seconds: float = 5.0
 
     model_config = SettingsConfigDict(
         env_file=".env",

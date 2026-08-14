@@ -1,5 +1,8 @@
 # duri-ai
 
+> 현재 코드는 장소 추천 LangGraph와 장소 특징 분석 API만 유지합니다. 아래의 과거
+> Text-to-SQL 중심 설명은 초기 실험 기록이며 현재 구현과 다를 수 있습니다.
+
 Spring Boot 기반 두리 앱과 연동되는 FastAPI 기반 AI 전용 서버입니다. 현재 MVP 목표는 복잡한 Agent가 아니라, Spring에서 안전하게 호출할 수 있는 LangChain 기반 Text-to-SQL 서버 뼈대를 만드는 것입니다.
 
 ## 프로젝트 목적
@@ -217,3 +220,113 @@ pytest
 ## 확장 방향
 
 다음 단계에서는 ChatModel이 생성한 SQL 품질을 테스트하고, 실제 read-only DB URL을 연결한 뒤 실행 결과 기반 답변 생성 chain을 개선합니다.
+
+## LangGraph Agent MVP
+
+기존 Text-to-SQL MVP는 `/api/v1/chat`에 그대로 유지했습니다. 새 Agent 흐름은 `/api/v1/agent/chat`으로 분리했습니다.
+
+목표는 실제 상용 추천 알고리즘을 완성하는 것이 아니라, 다음 구조를 코드로 보여주는 것입니다.
+
+- Intent Router
+- Recommendation Graph
+- Plan Revision Graph
+- Analytics Agent
+- Weather Tool
+- Place Search Tool
+- User Context Tool
+- Checkpoint 기반 thread 상태 유지
+
+전체 흐름은 다음과 같습니다.
+
+```mermaid
+flowchart TD
+    U[User] --> R[Intent Router]
+
+    R -->|RECOMMENDATION| RG[Recommendation Graph]
+    R -->|PLAN_MODIFICATION| PG[Plan Revision Graph]
+    R -->|ANALYTICS| AA[Analytics Agent]
+    R -->|OUT_OF_SCOPE| O[Out of Scope Response]
+
+    RG --> UC[User Context Tool]
+    RG --> W[Weather Tool]
+    RG --> P[Place Search Tool]
+    RG --> RK[Candidate Ranking]
+    RG --> IG[Itinerary Generator]
+
+    PG --> CP[Checkpoint State]
+    PG --> P
+
+    AA --> TSQL[Text-to-SQL]
+    TSQL --> SG[SQL Guard]
+    SG --> DB[(Read-only DB)]
+
+    UC --> SPRING[Spring Internal API]
+    SPRING --> MAINDB[(Duri DB)]
+```
+
+Recommendation Graph는 mock provider만으로 실행됩니다.
+
+```mermaid
+flowchart TD
+    S[START] --> A[Analyze Request]
+    A --> U[Get User Context]
+    U --> W[Check Weather]
+    W --> P[Search Places]
+    P --> R[Rank Candidates]
+    R --> I[Generate Itinerary]
+    I --> E[END]
+```
+
+Agent API 요청 예시는 다음과 같습니다.
+
+```http
+POST /api/v1/agent/chat
+Authorization: Bearer duri-ai-local-secret
+Content-Type: application/json
+```
+
+```json
+{
+  "thread_id": "conversation-123",
+  "message": "오늘 비 오는데 성수에서 조용한 실내 데이트 코스 추천해줘",
+  "user_id": "1",
+  "couple_id": "10",
+  "latitude": 37.5445,
+  "longitude": 127.0560
+}
+```
+
+수정 요청은 같은 `thread_id`를 사용합니다.
+
+```json
+{
+  "thread_id": "conversation-123",
+  "message": "우리 차 없어",
+  "user_id": "1",
+  "couple_id": "10"
+}
+```
+
+분석 요청은 기존 Text-to-SQL 흐름을 재사용합니다.
+
+```json
+{
+  "thread_id": "conversation-123",
+  "message": "우리 커플은 카페를 몇 번 갔어?",
+  "user_id": "1",
+  "couple_id": "10"
+}
+```
+
+Agent 관련 환경 변수는 다음과 같습니다.
+
+```env
+WEATHER_PROVIDER=mock
+PLACE_PROVIDER=mock
+USER_CONTEXT_PROVIDER=mock
+SPRING_INTERNAL_BASE_URL=http://localhost:8080
+CHECKPOINT_PROVIDER=sqlite
+CHECKPOINT_DB_PATH=./app/data/checkpoints.db
+```
+
+현재 provider는 mock 구현만 사용합니다. Spring API, 실제 날씨 API, 외부 장소 검색 API는 아직 연결하지 않았습니다.
